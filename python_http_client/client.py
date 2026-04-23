@@ -35,31 +35,28 @@ class Response(object):
         """
         :return: integer, status code of API call
         """
-        return self._status_code
+        pass
 
     @property
     def body(self):
         """
         :return: response from the API
         """
-        return self._body
+        pass
 
     @property
     def headers(self):
         """
         :return: dict of response headers
         """
-        return self._headers
+        pass
 
     @property
     def to_dict(self):
         """
         :return: dict of response from the API
         """
-        if self.body:
-            return json.loads(self.body.decode('utf-8'))
-        else:
-            return None
+        pass
 
 
 class Client(object):
@@ -142,7 +139,7 @@ class Client(object):
         :type request_headers: dictionary
         :return: dictionary
         """
-        self.request_headers.update(request_headers)
+        pass
 
     def _build_client(self, name=None):
         """Make a new Client object
@@ -171,17 +168,7 @@ class Client(object):
         :type timeout: float
         :return: urllib response
         """
-        timeout = timeout or self.timeout
-        try:
-            return opener.open(request, timeout=timeout)
-        except HTTPError as err:
-            exc = handle_error(err)
-            exc.__cause__ = None
-            _logger.debug('{method} Response: {status} {body}'.format(
-                method=request.get_method(),
-                status=exc.status_code,
-                body=exc.body))
-            raise exc
+        pass
 
     def _(self, name):
         """Add variable values to the url.
@@ -211,8 +198,7 @@ class Client(object):
                 :param kwargs: unused
                 :return: string, version
                 """
-                self._version = args[0]
-                return self._build_client()
+                pass
             return get_version
 
         # We have reached the end of the method chain, make the API call
@@ -239,50 +225,7 @@ class Client(object):
                 :param kwargs:
                 :return: Response object
                 """
-                if request_headers:
-                    self._update_headers(request_headers)
-
-                if request_body is None:
-                    data = None
-                else:
-                    # Don't serialize to a JSON formatted str
-                    # if we don't have a JSON Content-Type
-                    if 'Content-Type' in self.request_headers and \
-                            self.request_headers['Content-Type'] != \
-                            'application/json':
-                        data = request_body.encode('utf-8')
-                    else:
-                        self.request_headers.setdefault(
-                            'Content-Type', 'application/json')
-                        data = json.dumps(request_body).encode('utf-8')
-
-                opener = urllib.build_opener()
-                request = urllib.Request(
-                    self._build_url(query_params),
-                    headers=self.request_headers,
-                    data=data,
-                )
-                request.get_method = lambda: method
-
-                _logger.debug('{method} Request: {url}'.format(
-                    method=method,
-                    url=request.get_full_url()))
-                if request.data:
-                    _logger.debug('PAYLOAD: {data}'.format(
-                        data=request.data))
-                _logger.debug('HEADERS: {headers}'.format(
-                    headers=request.headers))
-
-                response = Response(
-                    self._make_request(opener, request, timeout=timeout)
-                )
-
-                _logger.debug('{method} Response: {status} {body}'.format(
-                    method=method,
-                    status=response.status_code,
-                    body=response.body))
-
-                return response
+                pass
 
             return http_request
         else:

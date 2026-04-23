@@ -27,7 +27,7 @@ class HTTPError(Exception):
         """
         :return: dict of response error from the API
         """
-        return json.loads(self.body.decode('utf-8'))
+        pass
 
 
 class BadRequestsError(HTTPError):
